@@ -1,0 +1,779 @@
+{
+    "categories": {
+        "动作指令 (Motion)": "motion",
+        "程序逻辑 (Logic)": "logic",
+        "IO 信号 (IO Signals)": "io",
+        "寄存器与数据 (Registers)": "registers",
+        "修饰符 (Modifiers)": "modifiers",
+        "辅助与注释 (Aux & Comments)": "comments",
+        "其他指令 (Others)": "others"
+    },
+    "definitions": {
+        "int": "^(\\d+|\\.\\.\\.)$",
+        "int_comment": "^(\\d+|\\.\\.\\.)(:.*)?$",
+        "label_def": "^(\\d+|\\.\\.\\.)(:.*)?$",
+        "indirect": "^(R|PR|DI|DO|GO|GI|AI|AO|F|SO|SI|FLAG|TIMER|UALM|RSR|UFRAME|UTOOL|RESUME_PROG|Message|AR|SR|UI|UO|RI|RO|M)\\[.*\\]$",
+        "pr_idx": "^(((GP\\d*[:,])?)(\\d+|\\.\\.\\.|R\\[.*\\]|AR\\[.*\\])(:(\\d+|\\.\\.\\.|R\\[.*\\]|AR\\[.*\\]))?(,(\\d+|\\.\\.\\.|R\\[.*\\]|AR\\[.*\\])(:.*)?)?)$"
+    },
+    "motion": [
+        {
+            "label": "%",
+            "desc": "速度比率",
+            "insert": "%",
+            "offset": 0
+        },
+        {
+            "label": "A",
+            "desc": "A圆弧",
+            "insert": "A P[${1:...}] ${2:2000}mm/sec CNT${3:100}",
+            "arg_rule": "int"
+        },
+        {
+            "label": "ACC",
+            "insert": "ACC ${1:...}",
+            "desc": "加速度设定"
+        },
+        {
+            "label": "C",
+            "desc": "C圆弧",
+            "insert": "C P[${1:...}]\n  : P[${2:...}] ${3:2000}mm/sec CNT${4:100}",
+            "arg_rule": "int"
+        },
+        {
+            "label": "cm/min",
+            "desc": "厘米每分",
+            "insert": "cm/min",
+            "offset": 0
+        },
+        {
+            "label": "CNT",
+            "desc": "圆滑过渡",
+            "insert": "CNT${1:10}",
+            "offset": 0
+        },
+        {
+            "label": "DB",
+            "insert": "DB   ${1:0.0}mm ${2:...}",
+            "desc": "之前距离"
+        },
+        {
+            "label": "FINE",
+            "desc": "精确定位",
+            "insert": "FINE",
+            "offset": 0
+        },
+        {
+            "label": "INC",
+            "insert": "INC",
+            "desc": "增量"
+        },
+        {
+            "label": "J",
+            "desc": "关节",
+            "insert": "J P[${1:...}] ${2:100}% CNT${3:100}",
+            "arg_rule": "int"
+        },
+        {
+            "label": "JPOS",
+            "insert": "JPOS",
+            "desc": "获取当前关节坐标"
+        },
+        {
+            "label": "L",
+            "desc": "直线",
+            "insert": "L P[${1:...}] ${2:2000}mm/sec CNT${3:100}",
+            "arg_rule": "int"
+        },
+        {
+            "label": "LPOS",
+            "insert": "LPOS",
+            "desc": "获取当前直角坐标"
+        },
+        {
+            "label": "mm/sec",
+            "desc": "毫米每秒",
+            "insert": "mm/sec",
+            "offset": 0
+        },
+        {
+            "label": "Offset",
+            "insert": "Offset",
+            "desc": "偏移条件"
+        },
+        {
+            "label": "Offset",
+            "insert": "Offset,PR[${1:...}]",
+            "desc": "偏移PR"
+        },
+        {
+            "label": "PTH",
+            "insert": "PTH",
+            "desc": "路径"
+        },
+        {
+            "label": "Skip",
+            "insert": "Skip,LBL[${1:...}]",
+            "desc": "跳过"
+        },
+        {
+            "label": "Skip",
+            "insert": "Skip,LBL[${1:...}],PR[${2:...}]=LPOS",
+            "desc": "跳过并记录位置"
+        },
+        {
+            "label": "TA",
+            "insert": "TA   ${1:0.00}sec ${2:...}",
+            "desc": "之后时间"
+        },
+        {
+            "label": "TB",
+            "insert": "TB   ${1:0.00}sec ${2:...}",
+            "desc": "之前时间"
+        },
+        {
+            "label": "Tool_Offset",
+            "insert": "Tool_Offset,PR[${1:...}]",
+            "desc": "工具偏移PR"
+        },
+        {
+            "label": "Tool_Offset",
+            "insert": "Tool_Offset",
+            "desc": "工具偏移条件"
+        },
+        {
+            "label": "Wjnt",
+            "insert": "Wjnt",
+            "desc": "腕关节"
+        }
+    ],
+    "logic": [
+        {
+            "label": "ABORT",
+            "desc": "中止程序",
+            "insert": "ABORT",
+            "offset": 0,
+            "type": "command"
+        },
+        {
+            "label": "AND",
+            "insert": " AND ",
+            "desc": "逻辑门-与"
+        },
+        {
+            "label": "CALL",
+            "desc": "调用子程序",
+            "insert": "CALL ${1:...}",
+            "type": "call"
+        },
+        {
+            "label": "CONDITION",
+            "desc": "条件",
+            "insert": "CONDITION",
+            "offset": 0,
+            "type": "keyword"
+        },
+        {
+            "label": "DIV",
+            "insert": " DIV ",
+            "desc": "整除取商"
+        },
+        {
+            "label": "ELSE",
+            "desc": "条件否则",
+            "insert": "ELSE",
+            "offset": 0,
+            "type": "block_mid"
+        },
+        {
+            "label": "END",
+            "desc": "程序结束",
+            "insert": "END",
+            "offset": 0,
+            "type": "command"
+        },
+        {
+            "label": "ENDFOR",
+            "desc": "结束循环",
+            "insert": "ENDFOR",
+            "offset": 0,
+            "type": "block_end",
+            "pair": "FOR"
+        },
+        {
+            "label": "ENDIF",
+            "desc": "结束条件",
+            "insert": "ENDIF",
+            "offset": 0,
+            "type": "block_end",
+            "pair": "IF"
+        },
+        {
+            "label": "ENDSELECT",
+            "desc": "结束选择",
+            "insert": "ENDSELECT",
+            "offset": 0,
+            "type": "block_end",
+            "pair": "SELECT"
+        },
+        {
+            "label": "ERROR_PROG",
+            "desc": "错误处理程序",
+            "insert": "ERROR_PROG=",
+            "offset": 0
+        },
+        {
+            "label": "FINDSTR",
+            "desc": "字符串查找指令",
+            "insert": "R[${1:...}]=FINDSTR SR[${2:...}],SR[${3:...}]"
+        },
+        {
+            "label": "FOR",
+            "desc": "循环语句",
+            "insert": "FOR R[${1:...}]=${2:1} TO ${3:10}\n  $0\n  ENDFOR",
+            "type": "block_start",
+            "pair": "FOR"
+        },
+        {
+            "label": "IF",
+            "desc": "简易条件判断1",
+            "insert": "IF ${1:...}=${2:...} ${3:...}",
+            "type": "logic_start"
+        },
+        {
+            "label": "IF",
+            "desc": "简易条件判断2",
+            "insert": "IF (${1:...})${2:...}",
+            "type": "logic_start"
+        },
+        {
+            "label": "IF",
+            "desc": "条件代码块 THEN",
+            "insert": "IF (${1:...}) THEN\n  $0\n  ENDIF",
+            "type": "snippet",
+            "priority": 10
+        },
+        {
+            "label": "JMP",
+            "desc": "跳转标签",
+            "insert": "JMP LBL[${1:...}]",
+            "type": "jump",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "JOINT_MAX_SPEED",
+            "insert": "JOINT_MAX_SPEED[${1:...}] = ",
+            "desc": "最大关节速度"
+        },
+        {
+            "label": "LBL",
+            "desc": "定义标签",
+            "insert": "LBL[${1:...}]",
+            "type": "label",
+            "arg_rule": "int_comment|label_def|indirect"
+        },
+        {
+            "label": "LINEAR_MAX_SPEED",
+            "insert": "LINEAR_MAX_SPEED=",
+            "desc": "最大直线速度",
+            "arg_rule": "int|indirect"
+        },
+        {
+            "label": "LOCK PREG",
+            "desc": "锁定位置寄存器",
+            "insert": "LOCK PREG",
+            "type": "command"
+        },
+        {
+            "label": "Message",
+            "desc": "消息显示",
+            "insert": "Message[${1:...}]"
+        },
+        {
+            "label": "MOD",
+            "insert": " MOD ",
+            "desc": "整除取余"
+        },
+        {
+            "label": "MONITOR",
+            "desc": "监控启动",
+            "insert": "MONITOR ${1:...}",
+            "type": "call"
+        },
+        {
+            "label": "MONITOR END",
+            "desc": "监控结束",
+            "insert": "MONITOR END ${1:...}",
+            "type": "call"
+        },
+        {
+            "label": "OR",
+            "insert": " OR ",
+            "desc": "逻辑门-或"
+        },
+        {
+            "label": "OVERRIDE",
+            "desc": "速度倍率",
+            "insert": "OVERRIDE=${1:0}%"
+        },
+        {
+            "label": "PAUSE",
+            "desc": "暂停程序",
+            "insert": "PAUSE",
+            "offset": 0,
+            "type": "command"
+        },
+        {
+            "label": "PAYLOAD",
+            "desc": "负载设定",
+            "insert": "PAYLOAD[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "RESUME_PROG",
+            "desc": "恢复处理程序",
+            "insert": "RESUME_PROG[${1:...}]=",
+            "arg_rule": "int|indirect"
+        },
+        {
+            "label": "RSR",
+            "insert": "RSR[${1:...}]=ENABLE",
+            "arg_rule": "int|indirect",
+            "desc": "RSR启用"
+        },
+        {
+            "label": "RSR",
+            "desc": "RSR禁用",
+            "insert": "RSR[${1:...}]=DISABLE"
+        },
+        {
+            "label": "RUN",
+            "desc": "并行运行",
+            "insert": "RUN ${1:...}",
+            "type": "call"
+        },
+        {
+            "label": "SELECT",
+            "desc": "选择分支",
+            "insert": "SELECT R[${1:...}]=${2:...} ,JMP LBL[${3:...}]",
+            "type": "block_start",
+            "pair": "SELECT"
+        },
+        {
+            "label": "SELECT CASE",
+            "desc": "选择分支",
+            "insert": "=${1:...},JMP LBL[${2:...}]",
+            "type": "block_mid",
+            "pair": "SELECT"
+        },
+        {
+            "label": "SELECT ELSE",
+            "desc": "选择分支",
+            "insert": "ELSE,JMP LBL[${1:...}]",
+            "type": "block_end",
+            "pair": "SELECT"
+        },
+        {
+            "label": "SKIP",
+            "desc": "跳转条件",
+            "insert": "SKIP CONDITION ",
+            "offset": 0,
+            "type": "logic"
+        },
+        {
+            "label": "STRLEN",
+            "insert": "R[${1:...}]=STRLEN SR[${2:...}]",
+            "desc": "字符串长度获取"
+        },
+        {
+            "label": "SUBSTR",
+            "insert": "SR[${1:...}]=SUBSTR SR[${2:...}],R[${3:...}],R[${4:...}]",
+            "desc": "截取字符串"
+        },
+        {
+            "label": "TC_ONLINE",
+            "insert": "TC_ONLINE(${1:...})",
+            "desc": "执行条件声明",
+            "arg_rule": "int|indirect"
+        },
+        {
+            "label": "TC_ONLINE DISABLE",
+            "insert": "TC_ONLINE DISABLE",
+            "desc": "执行条件禁用"
+        },
+        {
+            "label": "TC_ONLINE ENABLE",
+            "insert": "TC_ONLINE ENABLE",
+            "desc": "执行条件启用"
+        },
+        {
+            "label": "THEN",
+            "desc": "条件成立",
+            "insert": "THEN",
+            "offset": 0,
+            "type": "logic_part"
+        },
+        {
+            "label": "UALM",
+            "desc": "用户报警",
+            "insert": "UALM[${1:...}]",
+            "arg_rule": "int|indirect"
+        },
+        {
+            "label": "UFRAME",
+            "desc": "用户坐标系编辑",
+            "insert": "UFRAME[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "UFRAME_NUM",
+            "desc": "用户坐标系选择",
+            "insert": "UFRAME_NUM=${1:1}"
+        },
+        {
+            "label": "UNLOCK PREG",
+            "desc": "解锁位置寄存器",
+            "insert": "UNLOCK PREG",
+            "type": "command"
+        },
+        {
+            "label": "UTOOL",
+            "desc": "工具坐标系编辑",
+            "insert": "UTOOL[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "UTOOL_NUM",
+            "desc": "工具坐标系选择",
+            "insert": "UTOOL_NUM=${1:1}"
+        },
+        {
+            "label": "WAIT",
+            "desc": "等待条件",
+            "insert": "WAIT ${1:...}=${2:...}",
+            "type": "logic"
+        },
+        {
+            "label": "WAIT   1.0(sec)",
+            "desc": "等待时间后继续",
+            "insert": "WAIT   1.0(sec)",
+            "offset": 5,
+            "type": "command"
+        },
+       {
+            "label": "Search End",
+            "desc": "触碰传感器-结束搜索",
+            "insert": "Search End",
+            "option": "J536"
+        },
+        {
+            "label": "Search Start",
+            "insert": "Search Start [${1:...}] PR[${2:...}]",
+            "priority": 7,
+            "desc": "触碰传感器-开始搜索",
+            "option": "J536"
+        },
+        {
+            "label": "Touch Offset End",
+            "desc": "触碰偏移结束",
+            "insert": "Touch Offset End",
+            "option": "J536"
+        },
+        {
+            "label": "Touch Offset PR",
+            "insert": "Touch Offset PR[${1:...}]",
+            "option": "J536",
+            "desc": "触碰偏移开始"
+        },
+        {
+            "label": "Track TAST",
+            "insert": "Track TAST[${1:...}]",
+            "arg_rule": "int",
+            "option": "J511",
+            "priority": 5,
+            "desc": "电弧跟踪"
+        },
+        {
+            "label": "Weave End",
+            "insert": "Weave End",
+            "arg_rule": "int",
+            "option": "H541",
+            "priority": 5,
+            "desc": "摆动结束"
+        },
+        {
+            "label": "Weave sine",
+            "insert": "Weave sine[${1:...}]",
+            "arg_rule": "int",
+            "option": "H541",
+            "priority": 5,
+            "desc": "摆动开始"
+        },
+        {
+            "label": "Weld End",
+            "insert": "Weld End[${1:...},${2:...}]",
+            "arg_rule": "int",
+            "option": "H541",
+            "priority": 5,
+            "desc": "收弧指令"
+        },
+        {
+            "label": "WELD START",
+            "insert": "Weld start[${1:...},${2:...}]",
+            "desc": "焊接起弧",
+            "arg_rule": "int",
+            "option": "H541",
+            "priority": 6
+        },
+        {
+            "label": "Track End",
+            "insert": "Track End",
+            "desc": "电弧跟踪结束"
+        }
+    ],
+    "io": [
+        {
+            "label": "AI",
+            "desc": "模拟输入",
+            "insert": "AI[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "AO",
+            "desc": "模拟输出",
+            "insert": "AO[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "DI",
+            "desc": "数字输入",
+            "insert": "DI[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "DO",
+            "desc": "数字输出",
+            "insert": "DO[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "F",
+            "desc": "标志位",
+            "insert": "F[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "GI",
+            "desc": "组输入",
+            "insert": "GI[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "GO",
+            "desc": "组输出",
+            "insert": "GO[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "M",
+            "insert": "M[${1:...}]=(${2:...})",
+            "desc": "标记",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "PULSE",
+            "insert": "PULSE,${1:1.0}sec",
+            "desc": "脉冲输出"
+        },
+        {
+            "label": "RI",
+            "desc": "机器人输入",
+            "insert": "RI[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "RO",
+            "desc": "机器人输出",
+            "insert": "RO[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "SI",
+            "desc": "系统输入",
+            "insert": "SI[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "SO",
+            "desc": "系统输出",
+            "insert": "SO[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "UI",
+            "desc": "UOP",
+            "insert": "UI[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "UO",
+            "desc": "UOP",
+            "insert": "UO[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        }
+    ],
+    "registers": [
+        {
+            "label": "$",
+            "desc": "系统变量",
+            "insert": "$",
+            "offset": 0
+        },
+        {
+            "label": "AR",
+            "insert": "AR[${1:...}]",
+            "arg_rule": "int|indirect",
+            "desc": "自变量形参"
+        },
+        {
+            "label": "PR",
+            "desc": "位置寄存器",
+            "insert": "PR[${1:...}]",
+            "arg_rule": "int_comment|indirect|pr_idx"
+        },
+        {
+            "label": "R",
+            "desc": "数值寄存器",
+            "insert": "R[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "SR",
+            "desc": "字符串寄存器",
+            "insert": "SR[${1:...}]",
+            "arg_rule": "int_comment|indirect"
+        },
+        {
+            "label": "TIMER",
+            "desc": "计时器",
+            "insert": "TIMER[${1:...}]",
+            "arg_rule": "int|indirect"
+        }
+    ],
+    "modifiers": [
+        {
+            "label": "Constant",
+            "insert": "Constant",
+            "desc": "常数占位"
+        },
+        {
+            "label": "DISABLE",
+            "desc": "禁用",
+            "insert": "DISABLE"
+        },
+        {
+            "label": "ENABLE",
+            "desc": "启用",
+            "insert": "ENABLE",
+            "offset": 0
+        },
+        {
+            "label": "OFF",
+            "desc": "信号关",
+            "insert": "OFF",
+            "offset": 0
+        },
+        {
+            "label": "ON",
+            "desc": "信号开",
+            "insert": "ON",
+            "offset": 0
+        },
+        {
+            "label": "RESET",
+            "desc": "复位",
+            "insert": "RESET",
+            "offset": 0
+        },
+        {
+            "label": "START",
+            "desc": "开始",
+            "insert": "START",
+            "offset": 0
+        },
+        {
+            "label": "STOP",
+            "desc": "停止",
+            "insert": "STOP",
+            "offset": 0
+        }
+    ],
+    "comments": [
+        {
+            "label": "!",
+            "desc": "注释信息",
+            "insert": "!",
+            "offset": 0
+        },
+        {
+            "label": "--ch:",
+            "desc": "多语言注释-中文",
+            "insert": "--ch:",
+            "offset": 0
+        },
+        {
+            "label": "--en:",
+            "desc": "多语言注释-英文",
+            "insert": "--en:"
+        }
+    ],
+    "others": [
+        {
+            "label": "COL",
+            "desc": "碰撞检测功能开启",
+            "insert": "COL DETECT ON",
+            "option": "J684"
+        },
+        {
+            "label": "COL",
+            "desc": "碰撞检测功能关闭",
+            "insert": "COL DETECT OFF",
+            "option": "J684"
+        },
+        {
+            "label": "COL",
+            "desc": "碰撞检测灵敏度调整",
+            "insert": "COL GUARD ADJUST ",
+            "option": "J684"
+        },
+        {
+            "label": "Do Bwd Exit",
+            "desc": "自动回退-执行返序路径",
+            "insert": "Do Bwd Exit",
+            "option": "R861"
+        },
+        {
+            "label": "Rec",
+            "desc": "自动回退-开始路径记录",
+            "insert": "Rec Path Start",
+            "option": "R861"
+        },
+        {
+            "label": "Rec",
+            "desc": "自动回退-结束并清除路径",
+            "insert": "Rec Path End",
+            "option": "R861"
+        },
+        {
+            "label": "Rec",
+            "desc": "自动回退-暂停路径记录",
+            "insert": "Rec Path Pause",
+            "option": "R861"
+        },
+        {
+            "label": "Rec",
+            "desc": "自动回退-继续路径记录",
+            "insert": "Rec Path Resume",
+            "option": "R861"
+        }
+    ]
+}
